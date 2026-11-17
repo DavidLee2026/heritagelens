@@ -1,0 +1,11 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+
+# 本地预览产物
+preview*.png
+preview*.jpg
+
+# 依赖
+node_modules/
