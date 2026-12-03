@@ -20,6 +20,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg-paper);
       /* 传统非遗「渔网菱格 + 水波鳞纹」双层极淡宣纸纹理 */
@@ -76,20 +77,22 @@
     .brand {
       display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink);
     }
-    .seal {
-      width: 34px; height: 34px; background: var(--cinnabar); color: #fff;
-      font-family: var(--serif); font-weight: 700; font-size: 16px;
-      display: grid; place-items: center; border-radius: 4px;
-      box-shadow: 0 2px 8px rgba(168, 50, 38, 0.25);
+    .logo {
+      width: 34px; height: 34px; border-radius: 50%; display: block;
+      box-shadow: 0 2px 8px rgba(168, 50, 38, 0.18);
     }
     .brand-title { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 2px; }
     .brand-sub { font-size: 11px; color: var(--ink-muted); letter-spacing: 1.5px; display: block; }
-    .search-box input {
-      width: 260px; padding: 8px 16px; border-radius: 99px;
-      border: 1px solid var(--border); background: var(--bg-card);
-      font-size: 13px; outline: none; transition: border-color 0.2s;
+
+    /* 分类导航 */
+    .cat-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .cat-nav a {
+      font-size: 13px; color: var(--ink-sub); text-decoration: none;
+      padding: 6px 12px; border-radius: 4px; letter-spacing: 0.5px;
+      transition: color 0.2s, background 0.2s;
     }
-    .search-box input:focus { border-color: var(--cinnabar); }
+    .cat-nav a:hover { color: var(--cinnabar); background: rgba(168, 50, 38, 0.06); }
+    .cat-nav a.active { color: var(--cinnabar); background: rgba(168, 50, 38, 0.11); box-shadow: inset 0 -2px 0 rgba(168, 50, 38, 0.45); }
 
     /* Hero */
     .hero {
@@ -118,6 +121,7 @@
     .river-section {
       padding: 26px 0 38px;
       position: relative;
+      scroll-margin-top: 76px;
     }
     .section-head {
       max-width: 1320px; margin: 0 auto 18px; padding: 0 28px;
@@ -239,6 +243,36 @@
       text-decoration: none; font-size: 13px; border-radius: 3px;
     }
 
+    /* 关于 */
+    .about {
+      max-width: 1320px; margin: 30px auto 0; padding: 56px 28px 60px;
+      border-top: 1px solid var(--border);
+    }
+    .about-inner { max-width: 760px; margin: 0 auto; }
+    .about-pill {
+      display: inline-block; font-size: 12px; letter-spacing: 2px; color: var(--cinnabar);
+      border: 1px solid rgba(168, 50, 38, 0.28); border-radius: 99px;
+      padding: 4px 14px; margin-bottom: 18px;
+    }
+    .about h2 {
+      font-family: var(--serif); font-size: 26px; letter-spacing: 2px;
+      margin-bottom: 18px; font-weight: 700;
+    }
+    .about p { font-size: 14.5px; color: var(--ink-sub); margin-bottom: 14px; }
+    .about-points {
+      display: flex; flex-wrap: wrap; gap: 14px; margin: 24px 0 20px;
+    }
+    .about-points div {
+      flex: 1 1 200px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 6px; padding: 14px 18px;
+    }
+    .about-points strong {
+      display: block; font-family: var(--serif); font-size: 15px;
+      color: var(--ink); margin-bottom: 4px;
+    }
+    .about-points span { font-size: 12.5px; color: var(--ink-muted); }
+    .about-tail { font-size: 13px; color: var(--ink-muted); margin-top: 6px; }
+
     footer {
       text-align: center; padding: 40px 24px; color: var(--ink-muted);
       font-size: 13px; border-top: 1px solid var(--border); background: rgba(242, 236, 224, 0.7);
@@ -248,8 +282,10 @@
       .river-track { cursor: grab; }
       #dragCursor { display: none; }
       .flow-card { flex: 0 0 82vw; }
-      .topbar-inner { flex-direction: column; align-items: stretch; }
-      .search-box input { width: 100%; }
+      .topbar-inner { flex-direction: column; align-items: center; gap: 10px; }
+      .cat-nav { justify-content: center; }
+      .cat-nav a { font-size: 12px; padding: 5px 9px; }
+      .about-points div { flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -260,15 +296,18 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#" class="brand">
-        <div class="seal">遗</div>
+        <img class="logo" src="logo.png" alt="非遗之镜" />
         <div>
           <span class="brand-title">非遗之镜</span>
           <span class="brand-sub">HERITAGELENS.CN · 中国非遗数字地图</span>
         </div>
       </a>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="搜索非遗平台、展览、纪录片..." />
-      </div>
+      <nav class="cat-nav">
+        <a href="#cat-official">官方非遗平台</a>
+        <a href="#cat-exhibition">线上数字展览</a>
+        <a href="#cat-video">视频与纪录片</a>
+        <a href="#cat-archive">数字档案库</a>
+      </nav>
     </div>
   </header>
 
@@ -280,6 +319,21 @@
   </section>
 
   <main id="riversRoot"></main>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-pill">关于这个站</div>
+      <h2>一个人整理的非遗数字地图</h2>
+      <p>这个站没有编辑部，没有赞助，也没有后台数据库。它是我利用业余时间一点点整理的：把散落在各地文旅部门、博物馆与影像平台上的非遗数字资源，一条条打开、核验、归类，再放回这张长卷里。</p>
+      <p>目前收录 20 个入口，分四卷，覆盖官方平台、线上展览、纪录片与数字档案。每个站点按内容价值、来源可信度、数字体验、内容完整度、访问可用性五个维度打过分，达不到门槛的不收。</p>
+      <div class="about-points">
+        <div><strong>20 个入口</strong><span>四卷分类，全部人工打开核验</span></div>
+        <div><strong>五维评分</strong><span>总分不低于 18 分才进正式目录</span></div>
+        <div><strong>免费开放</strong><span>无需注册，不做付费收录</span></div>
+      </div>
+      <p class="about-tail">如果你也收藏了宝藏站点，或者发现某条链接已经失效，欢迎告诉我。</p>
+    </div>
+  </section>
 
   <footer>
     © 2026 HeritageLens.cn 非遗之镜 · 个人独立非遗策展目录 · 永久免费开放
@@ -471,7 +525,6 @@ function getPreviewHTML(site, compact = false) {
 
     const dragCursor = document.getElementById('dragCursor');
     const riversRoot = document.getElementById('riversRoot');
-    const searchInput = document.getElementById('searchInput');
     let autoFlowTimers = [];
 
     document.addEventListener('mousemove', (e) => {
@@ -497,7 +550,7 @@ function getPreviewHTML(site, compact = false) {
 
         const vol = '卷0' + (idx + 1);
         html += `
-          <section class="river-section">
+          <section class="river-section" id="cat-${cat.id}">
             <div class="section-head">
               <div class="head-left">
                 <span class="vol-badge" style="background:${cat.color}">${vol}</span>
@@ -631,8 +684,39 @@ function getPreviewHTML(site, compact = false) {
       });
     }
 
-    searchInput.addEventListener('input', e => renderRivers(e.target.value));
     renderRivers();
+
+    // 分类导航：点击缓动滚动到对应画卷，滚动时高亮当前分类
+    const navLinks = Array.from(document.querySelectorAll('.cat-nav a'));
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', link.getAttribute('href'));
+      });
+    });
+
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    if (sections.length) {
+      const setActive = () => {
+        const line = window.scrollY + 120;
+        let current = sections[0];
+        sections.forEach(sec => {
+          if (sec.offsetTop <= line) current = sec;
+        });
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + current.id);
+        });
+      };
+      window.addEventListener('scroll', setActive, { passive: true });
+      setActive();
+    }
   </script>
 </body>
 </html>
