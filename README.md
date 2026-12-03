@@ -1,8 +1,12 @@
 # 非遗之镜 HeritageLens
 
+![首页预览](docs/preview-top.jpg)
+
 把散落在官方机构、博物馆与影像平台里的非遗数字资源，收进一张可以横向漫游的长卷。
 
 在线访问：<https://heritagelens.cn>
+
+> 完整长页预览见 [docs/preview-home.jpg](docs/preview-home.jpg)。
 
 ## 这是什么
 
