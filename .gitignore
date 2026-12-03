@@ -9,3 +9,6 @@ preview*.jpg
 
 # 依赖
 node_modules/
+
+# 临时预览与浏览器配置
+.tmp_*/
