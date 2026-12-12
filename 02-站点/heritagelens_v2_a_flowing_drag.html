@@ -282,6 +282,17 @@
       text-align: center; padding: 40px 24px; color: var(--ink-muted);
       font-size: 13px; border-top: 1px solid var(--border); background: rgba(242, 236, 224, 0.7);
     }
+    /* 备案信息：居中托在版权行下方，链接指向工信部备案系统 */
+    .beian { margin-top: 10px; }
+    .beian a {
+      display: inline-block; font-size: 12px; letter-spacing: 0.3px;
+      color: var(--ink-muted); text-decoration: none;
+      border-bottom: 1px solid rgba(140, 142, 139, 0.45);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .beian a:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
+    .beian a:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 3px; border-radius: 2px; }
 
     @media (max-width: 768px) {
       .river-track { cursor: grab; }
@@ -341,7 +352,10 @@
   </section>
 
   <footer>
-    © 2026 HeritageLens.cn 非遗之镜 · 个人独立非遗策展目录 · 永久免费开放
+    <p>© 2026 HeritageLens.cn 非遗之镜 · 个人独立非遗策展目录 · 永久免费开放</p>
+    <p class="beian">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2025132160号-2</a>
+    </p>
   </footer>
 
   <script>
